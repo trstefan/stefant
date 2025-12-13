@@ -77,11 +77,16 @@ const SmoothLink = ({ href, children, target, ...props }: SmoothLinkProps) => {
       const targetElement = document.querySelector(href);
 
       // Only trigger smooth scroll if Lenis is defined
-      if (targetElement && (window as any).lenis) {
-        (window as any).lenis.scrollTo(targetElement, {
-          duration: 1.5,
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        });
+      // Only trigger smooth scroll if Lenis is defined, otherwise fallback to native smooth scroll
+      if (targetElement) {
+         if ((window as any).lenis) {
+            (window as any).lenis.scrollTo(targetElement, {
+            duration: 1.5,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            });
+         } else {
+            targetElement.scrollIntoView({ behavior: "smooth" });
+         }
       }
     }
   };

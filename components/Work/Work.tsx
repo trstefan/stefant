@@ -11,7 +11,7 @@ const Work = () => {
 
   return (
     <>
-      <div className="flex justify-between items-end mb-12 border-b border-gray-200 pb-4">
+      <div id="work" className="flex justify-between items-end mb-12 border-b border-gray-200 pb-4">
         <span className="text-xs font-semibold tracking-wider text-gray-500 uppercase">
           Selected Works
         </span>

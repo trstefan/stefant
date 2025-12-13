@@ -3,6 +3,7 @@ import "./globals.css";
 import StickyFooter from "../components/StickyFooter";
 
 
+
 export const metadata: Metadata = {
   title: "STEFAN T | Web Design & Development",
   description: "Developed by Stefan Traciu",

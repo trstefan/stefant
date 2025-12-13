@@ -81,6 +81,25 @@ export default function StickyFooter() {
     setShowCustomCursor(false);
   };
 
+  const originalTitle = useRef<string>("");
+
+  useEffect(() => {
+    originalTitle.current = document.title;
+
+    const handleVisibilityChange = () => {
+      document.title = document.hidden
+        ? "👋 Come back soon"
+        : originalTitle.current;
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.title = originalTitle.current;
+    };
+  }, []);
+
   return (
     <div className="relative h-full border-t border-black border-opacity-30 sticky-footer overflow-hidden">
       <div className="header-footer-text pt-5 containerFooter h-full w-full">
