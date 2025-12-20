@@ -5,3 +5,11 @@ export interface Project {
   year: string;
   image: string;
 }
+
+export interface MasonryItem {
+  id: string;
+  imageUrl: string;
+  title: string;
+  category: string;
+  height: number;
+}
