@@ -1,115 +1,92 @@
+"use client";
+
 import { Header } from "@/components/Header";
 import { About } from "@/components/About/About";
 import { Services } from "@/components/Services/Services";
 import Work from "@/components/Work/Work";
-import MasonryColumn from "@/components/MasonryColumn";
-import { MasonryItem } from "@/types";
 
-const MOCK_DATA: MasonryItem[] = [
-  {
-    id: "1",
-    imageUrl: "https://picsum.photos/600/800",
-    title: "Minimalist Architecture",
-    category: "Design",
-    height: 400,
-  },
-  {
-    id: "2",
-    imageUrl: "https://picsum.photos/600/500",
-    title: "Urban Flow",
-    category: "Branding",
-    height: 250,
-  },
-  {
-    id: "3",
-    imageUrl: "https://picsum.photos/600/700",
-    title: "Tactile Textiles",
-    category: "Identity",
-    height: 350,
-  },
-  {
-    id: "4",
-    imageUrl: "https://picsum.photos/600/900",
-    title: "Future Living",
-    category: "Strategy",
-    height: 450,
-  },
-  {
-    id: "5",
-    imageUrl: "https://picsum.photos/600/600",
-    title: "Digital Nomad",
-    category: "Digital",
-    height: 300,
-  },
-  {
-    id: "6",
-    imageUrl: "https://picsum.photos/600/850",
-    title: "Organic Matter",
-    category: "Product",
-    height: 425,
-  },
-  {
-    id: "7",
-    imageUrl: "https://picsum.photos/600/400",
-    title: "Neon Shadows",
-    category: "Motion",
-    height: 200,
-  },
-  {
-    id: "8",
-    imageUrl: "https://picsum.photos/600/750",
-    title: "Concrete Dreams",
-    category: "Design",
-    height: 375,
-  },
-];
+import { MasonryItem } from "@/types";
+import { motion } from "framer-motion";
+
+
 
 export default function Home() {
-  const col1 = MOCK_DATA.slice(0, 4);
-  const col2 = MOCK_DATA.slice(4, 8);
+
   return (
     <div className="h-full w-full">
       <Header />
 
       {/* Hero Section */}
-      <div className="flex flex-col lg:grid lg:grid-cols-12 gap-0 lg:gap-5 min-h-screen lg:items-center w-full pt-24 pb-24 lg:pt-0">
-        {/* Text Content */}
-        <section className="w-full lg:col-start-2 lg:col-span-5 flex flex-col  px-0 ">
-          <div className="flex flex-col leading-[110%] pb-[10%] text-[24px] md:text-[32px] col-start-2 col-span-5 flex flex-col ">
-            <span className="whitespace-nowrap">Creating web experiences</span>
-            <span className="text-zinc-400">for mission-driven brands.</span>
-          </div>
-          <a
-            href="#work"
-            className="see-work-btn text-sm sm:text-base mt-6 sm:mt-8 rounded-full border border-black px-5 sm:px-6 py-2.5 sm:py-3 w-fit cursor-pointer inline-block hover:bg-black hover:text-white transition-colors"
+      <div className="flex flex-col justify-center min-h-screen w-full container mx-auto px-4 pt-24 pb-24 lg:pt-0">
+       {/* Headline */}
+        <div className="overflow-hidden mb-4">
+          <motion.h1
+            className="text-5xl md:text-6xl lg:text-7xl font-semibold"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
           >
-            <span className="see-work-btn-text">See my work</span>
-          </a>
-        </section>
+            <TextReveal text="Hi! I'm Stef." delay={0.3} />
+          </motion.h1>
+        </div>
 
-        {/* Masonry Gallery - Hidden on small screens, visible on lg+ */}
-        <section className="hidden lg:block lg:col-start-7 lg:col-span-6 h-screen relative overflow-hidden bg-white border-l border-neutral-100">
-          <div className="absolute inset-0 grid grid-cols-2 h-full">
-            <MasonryColumn items={col1} speed={35} />
-            <MasonryColumn items={col2} reverse speed={45} />
-          </div>
+        {/* Value prop */}
+        <div className="overflow-hidden mb-3">
+          <motion.h2
+            className="text-2xl md:text-3xl lg:text-4xl font-medium"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            <TextReveal
+              text="Blending design and code to create delightful, high-impact digital experiences."
+              delay={0.6}
+            />
+          </motion.h2>
+        </div>
 
-          {/* Aesthetic vertical fade overlays */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none z-10" />
-        </section>
+        {/* Supporting statement */}
+        <div className="overflow-hidden mb-12 max-w-4xl">
+          <motion.p
+            className="text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+          >
+            <TextReveal
+              text="From landing pages to full-stack apps, I help startups and teams craft digital products users love."
+              delay={0.9}
+            />
+          </motion.p>
+        </div>
 
-        {/* Mobile Gallery - Visible on small screens only */}
-        <section className="lg:hidden w-screen -mx-6 sm:-mx-7 h-96 sm:h-[500px] relative overflow-hidden bg-white border-t border-neutral-200 mt-8">
-          <div className="absolute inset-0 grid grid-cols-2 h-full gap-2 p-2">
-            <MasonryColumn items={col1} speed={40} />
-            <MasonryColumn items={col2} reverse speed={50} />
-          </div>
-
-          {/* Fade overlays for mobile */}
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white via-white to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white to-transparent pointer-events-none z-10" />
-        </section>
+        {/* Contact section */}
+        <div className="flex font-medium flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          {/* Availability */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.5 }}
+            className="flex items-center"
+          >
+            <div className="relative mr-2 flex h-2 w-2">
+              <motion.span
+                className="absolute inline-flex h-full w-full rounded-full bg-green-400"
+                animate={{
+                  scale: [1, 1.5, 1],
+                  opacity: [0.7, 1, 0.7],
+                }}
+                transition={{
+                  duration: 3,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }}
+              />
+              <motion.span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+            </div>
+            <span>Available for work</span>
+          </motion.div>
+        </div>
       </div>
 
       {/* Other Sections */}
@@ -117,5 +94,36 @@ export default function Home() {
       <Services />
       <About />
     </div>
+  );
+}
+
+
+// TextReveal stays the same
+function TextReveal({ text, delay = 0 }: { text: string; delay?: number }) {
+  return (
+    <span className="inline-block">
+      {text.split(" ").map((word, wordIndex) => (
+        <span key={wordIndex} className="inline-block">
+          {word.split("").map((char, charIndex) => (
+            <motion.span
+              key={`${wordIndex}-${charIndex}`}
+              className="inline-block"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.3,
+                delay: delay + wordIndex * 0.1 + charIndex * 0.03,
+                ease: [0.2, 0.65, 0.3, 0.9],
+              }}
+            >
+              {char}
+            </motion.span>
+          ))}
+          {wordIndex !== text.split(" ").length - 1 && (
+            <span className="inline-block">&nbsp;</span>
+          )}
+        </span>
+      ))}
+    </span>
   );
 }
