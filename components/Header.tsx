@@ -48,9 +48,14 @@ export const Header = () => {
         <div className="headerLink">
           <SmoothLink href="#services">Services</SmoothLink>
         </div>
+        <div className="headerLink">
+          <SmoothLink href="https://stef-playground.vercel.app/">
+            Playground
+          </SmoothLink>
+        </div>
 
         <div className="headerLink">
-          <a href="mailto:malikkotb@icloud.com">Contact</a>
+          <a href="mailto:stefantraciu20@gmail.com">Contact</a>
         </div>
       </nav>
     </div>
@@ -79,14 +84,14 @@ const SmoothLink = ({ href, children, target, ...props }: SmoothLinkProps) => {
       // Only trigger smooth scroll if Lenis is defined
       // Only trigger smooth scroll if Lenis is defined, otherwise fallback to native smooth scroll
       if (targetElement) {
-         if ((window as any).lenis) {
-            (window as any).lenis.scrollTo(targetElement, {
+        if ((window as any).lenis) {
+          (window as any).lenis.scrollTo(targetElement, {
             duration: 1.5,
             easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            });
-         } else {
-            targetElement.scrollIntoView({ behavior: "smooth" });
-         }
+          });
+        } else {
+          targetElement.scrollIntoView({ behavior: "smooth" });
+        }
       }
     }
   };

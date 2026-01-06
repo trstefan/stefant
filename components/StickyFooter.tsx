@@ -10,7 +10,6 @@ import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function StickyFooter() {
- 
   const [isHovered, setIsHovered] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({
     x: 0,
@@ -24,43 +23,16 @@ export default function StickyFooter() {
     { name: "Work", href: "#work" },
     { name: "Services", href: "#services" },
     { name: "About", href: "#about" },
-    { name: "Contact", href: "mailto:malikkotb@icloud.com" },
+    { name: "Contact", href: "mailto:stefantraciu20@gmail.com" },
   ];
 
   const socialLinks = [
     {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/in/malik-kotb-682412189/",
-      newPage: true,
-    },
-    {
-      name: "Instagram",
-      href: "https://instagram.com/malikkotbb",
-      newPage: true,
-    },
-    {
-      name: "TikTok",
-      href: "https://www.tiktok.com/@malik.code",
-      newPage: true,
-    },
-  ];
-
-  const resourceLinks = [
-    {
-      name: "Playground",
-      href: "https://maliks-playground.vercel.app/",
-      newPage: true,
-    },
-    {
-      name: "Blog",
-      href: "https://malikkotb.github.io/blog/",
-      newPage: true,
-    },
-    {
       name: "GitHub",
-      href: "https://github.com/malikkotb",
+      href: "https://github.com/trstefan",
       newPage: true,
     },
+    { name: "CodePen", href: "https://codepen.io/trstefan", newPage: true },
   ];
 
   useEffect(() => {
@@ -127,20 +99,9 @@ export default function StickyFooter() {
             ))}
           </ul>
         </div>
-        <div className="columnFooter pb-12 md:pb-0 col-span-12 md:col-start-6 md:col-span-2 mt-4 md:mt-0">
-          <h1 className="w-full mb-1 eyebrow eyebrow-footer">Resources</h1>
-          <ul className="space-y-1">
-            {resourceLinks.map((link) => (
-              <li key={link.name} className="flex h-fit w-fit">
-                <a target="_blank" className="headerLink" href={link.href}>
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+
         <div className="items-end eyebrow eyebrow-footer flex col-span-6 md:col-start-1 md:col-span-3">
-          Stefan Traciu © 2025
+          Stefan Traciu © 2026
         </div>
         <div className="flex items-end justify-end col-span-6 md:col-start-11 md:col-span-2 relative z-10">
           <div
@@ -154,12 +115,12 @@ export default function StickyFooter() {
       </div>
       <a
         ref={getInTouchRef}
-        href="mailto:malikkotb@icloud.com"
+        href="mailto:stefantraciu20@gmail.com"
         style={{
           letterSpacing: "-0.04em",
           userSelect: "none",
         }}
-         className='w-full cursor-pointer text-[17.5vw] md:translate-x-[-12px] leading-[90%] inline-block md:text-[19.5vw] h-full whitespace-nowrap'
+        className="w-full cursor-pointer text-[17.5vw] md:translate-x-3 leading-[90%] inline-block md:text-[19.5vw] h-full whitespace-nowrap"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
